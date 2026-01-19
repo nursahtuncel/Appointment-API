@@ -1,0 +1,18 @@
+{
+  "name": "appoinment-api",
+  "version": "1.0.0",
+  "description": "- CRUD endpointlerine sahip bir hastane randevu apisi\r - Create (Oluştur)\r - Read (Oku)\r - Update (Güncelle)\r - Delete (Sil)",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "nodemon": "^3.1.11",
+    "start": "nodemon server.js"
+
+  }
+}
