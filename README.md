@@ -22,7 +22,7 @@
 - Patch: /api/appointments/:id
 
 - Randevuyu Sil
-- Patch: /api/appointments/:id
+- Delete: /api/appointments/:id
 
 # Teknolojiler
 

@@ -1,20 +1,76 @@
-// controller
+const fs = require("fs");
+const path = require("path");
+const crypto =require("crypto")
+
+
+
+const dbPath = path.join(__dirname, "../data/db.json");
+let appointments = JSON.parse(fs.readFileSync(dbPath, "utf-8"));
 exports.getAllAppointments = (req, res) => {
-  res.json({ message: "Randevular listelendi" });
+  console.log("Randevular sayısı:", appointments.length);
+  res.json({
+    message: "Randevular listelendi",
+    result: appointments.length,
+    data: appointments,
+  });
 };
 
 exports.getAppointmentsByDoktor = (req, res) => {
-  res.json({ message: "Doktora ait randevular listelendi" });
+  const { doctor } = req.params;
+
+  const filtred = appointments.filter(
+    item => item.doctor.toLowerCase() === doctor.toLowerCase()
+  );
+
+  console.log(filtred);
+
+  res.json({
+    message: `${doctor} doktoruna ait randevular listelendi`,
+    result: filtred.length,
+    data: filtred,
+  });
+};
+exports.getAppointmentDetail = (req, res) => {
+  const { id } = req.params;
+const appointmentDetail=appointments.filter((item)=>item.id===appointments.id)
+
+  res.json({ message: `${id} li randevu detayı alındı`,data:appointmentDetail });
 };
 
-exports.createAppointments = (req, res) => {
-  res.json({ message: "Randevu oluşturuldu" });
+
+exports.createAppointments = (req, res, next) => {
+  try {
+    if (!req.body.doctor) {
+      const error = new Error("Doktor alanı zorunludur");
+      error.statusCode = 400;
+      throw error;
+    }
+
+    const newAppointment = {
+      ...req.body,
+      id: crypto.randomUUID(),
+      createdAt: Date.now(),
+      updateAt: Date.now()
+    };
+
+    res.status(201).json({
+      success: true,
+      data: newAppointment
+    });
+  } catch (err) {
+    next(err); // errorHandler'a düşer
+  }
 };
 
-exports.updateAppointment = (req, res) => {
-  res.json({ message: "Randevu güncellendi" });
+
+exports.updateAppointments = (req, res) => {
+  const { id } = req.params;
+  res.json({ message: `${id} id'li randevu güncellendi` });
 };
 
-exports.deleteAppointment = (req, res) => {
-  res.json({ message: "Randevu silindi" });
+exports.deleteAppointments = (req, res) => {
+  const { id } = req.params;
+  const deletedAppointment =appointments.filter((item)=>item.id===appointments.id)
+  res.json({ message: `${id} id'li randevu silindi` });
 };
+

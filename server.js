@@ -1,12 +1,23 @@
 const express = require("express");
-const ppointmentRoutes =require("router");
+const appointmentRoutes = require("./routes");
+const logger = require("./middleware/logger");
+const errorHandler = require("./middleware/errorHandler");
 
+const app = express();
+const PORT = 4200;
 
-// kurulum
-const app=express();
-const PORT= 3000;
+// 1. Logger
+app.use(logger);
 
-app.listen(PORT, ()=>{
+// 2. Body parser
+app.use(express.json());
 
-    console.log(`Sunucu ${PORT} portuna gelen istekleri dinlemeye başladı`); 
-})
+// 3. Routes
+app.use(appointmentRoutes);
+
+// 4. Error handler (EN SON)
+app.use(errorHandler);
+
+app.listen(PORT, () => {
+  console.log(`Sunucu ${PORT} portunda çalışıyor`);
+});
